@@ -1,0 +1,121 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY COM FUNDO */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url('img/fundo.jpg') no-repeat center center/cover;
+    color: white;
+}
+
+/* CAMADA ESCURA */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: -1;
+}
+
+/* TOPO */
+.header {
+    background: rgba(0,0,0,0.8);
+    padding: 15px;
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* MENU */
+.menu {
+    display: flex;
+    justify-content: center;
+    background: #111;
+}
+
+.menu a {
+    padding: 12px 20px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    background: #e60023;
+}
+
+/* GRID PRINCIPAL */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+
+/* CARDS */
+.card {
+    position: relative;
+    height: 140px;
+    background: #222;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+}
+
+/* TEXTO NO CARD */
+.card span {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    font-weight: bold;
+}
+
+/* HOVER */
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #000;
+}
+
+/* CARD DESTACADO */
+.card.destaque {
+    grid-column: span 2;
+    grid-row: span 2;
+    background: #ff2d2d;
+}
+
+/* LATERAL (NOTÍCIAS / AGENDA) */
+.sidebar {
+    background: rgba(0,0,0,0.8);
+    padding: 15px;
+}
+
+/* TÍTULOS */
+h2 {
+    margin-bottom: 10px;
+    border-left: 5px solid red;
+    padding-left: 10px;
+}
+
+/* RESPONSIVO */
+@media(max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
